@@ -1,6 +1,7 @@
 import express from 'express';
-import authRoutes from './routes/auth.js';
 import cookieParser from 'cookie-parser';
+import authRoutes from './routes/auth.js';
+import userRoutes from './routes/users.js';
 
 const app = express();
 const port = 5000;
@@ -13,6 +14,13 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+
+// If any route crashes, the error comes here
+app.use((err, req, res, next) => {
+  console.log(err);
+  res.status(500).json({ message: 'Something went wrong' });
+});
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);

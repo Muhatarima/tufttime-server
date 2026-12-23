@@ -32,3 +32,28 @@ Content-Type: application/json
 {
   "credential": "fake"
 }
+
+### Register owner
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Karim",
+  "email": "owner@test.com",
+  "password": "owner123",
+  "role": "owner"
+}
+
+### Register admin account
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "admin@test.com",
+  "password": "admin123",
+  "role": "player"
+}
+
+### All users
+GET http://localhost:5000/api/users
