@@ -22,3 +22,13 @@ GET http://localhost:5000/api/auth/me
 
 ### Logout
 POST http://localhost:5000/api/auth/logout
+
+
+
+### Google login with a fake token
+POST http://localhost:5000/api/auth/google
+Content-Type: application/json
+
+{
+  "credential": "fake"
+}
