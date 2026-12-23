@@ -1,0 +1,18 @@
+### Register
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Rahim",
+  "email": "rahim@gmail.com",
+  "password": "rahim123"
+}
+
+### Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "rahim@gmail.com",
+  "password": "rahim123"
+}
