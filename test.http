@@ -16,3 +16,9 @@ Content-Type: application/json
   "email": "rahim@gmail.com",
   "password": "rahim123"
 }
+
+### Who is logged in
+GET http://localhost:5000/api/auth/me
+
+### Logout
+POST http://localhost:5000/api/auth/logout

@@ -2,7 +2,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import db from '../db.js';
-
+import verifyToken from '../middleware/verifyToken.js';
 const router = express.Router();
 
 router.post('/register', async (req, res) => {
@@ -54,4 +54,19 @@ router.post('/login', async (req, res) => {
   res.json({ user: { id: user.id, name: user.name, email: user.email } });
 });
 
+
+router.get('/me', verifyToken, async (req, res) => {
+  const result = await db.query('SELECT id, name, email FROM users WHERE id = $1', [req.userId]);
+  const user = result.rows[0];
+  if (!user) {
+    return res.status(401).json({ message: 'User not found' });
+  }
+
+  res.json({ user });
+});
+
+router.post('/logout', (req, res) => {
+  res.clearCookie('token');
+  res.json({ message: 'Logged out' });
+});
 export default router;
