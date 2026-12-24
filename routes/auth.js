@@ -17,7 +17,12 @@ function sendToken(res, user) {
   const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
   // httpOnly means JavaScript in the browser can't read the token
-  res.cookie('token', token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 });
+  res.cookie('token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production', // only https on the live site
+    sameSite: 'lax', // other websites can't send POST requests with our cookie
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
   res.json({ user: { id: user.id, name: user.name, email: user.email } });
 }
 
