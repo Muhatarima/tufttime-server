@@ -57,3 +57,44 @@ Content-Type: application/json
 
 ### All users
 GET http://localhost:5000/api/users
+
+### Login as owner
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "owner@test.com",
+  "password": "owner123"
+}
+
+### Add a turf
+POST http://localhost:5000/api/turfs
+Content-Type: application/json
+
+{
+  "name": "Green Corner Turf",
+  "city": "Dhaka",
+  "address": "Mirpur 10",
+  "price": 1500,
+  "open_hour": 6,
+  "close_hour": 23
+}
+
+### My turfs
+GET http://localhost:5000/api/turfs/mine
+
+### Edit a turf
+PUT http://localhost:5000/api/turfs/1
+Content-Type: application/json
+
+{
+  "name": "Green Corner Turf",
+  "city": "Dhaka",
+  "address": "Mirpur 10",
+  "price": 1800,
+  "open_hour": 6,
+  "close_hour": 23
+}
+
+### Delete a turf
+DELETE http://localhost:5000/api/turfs/2

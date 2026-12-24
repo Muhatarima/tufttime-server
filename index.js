@@ -2,6 +2,7 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
+import turfRoutes from './routes/turfs.js';
 
 const app = express();
 const port = 5000;
@@ -15,6 +16,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/turfs', turfRoutes);
 
 // If any route crashes, the error comes here
 app.use((err, req, res, next) => {
