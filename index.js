@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
 import turfRoutes from './routes/turfs.js';
+import bookingRoutes from './routes/bookings.js';
 
 const app = express();
 const port = 5000;
@@ -14,6 +15,8 @@ app.get('/', (req, res) => {
   res.json({ message: 'TurfTime server is running' });
 });
 
+
+app.use('/api/bookings', bookingRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/turfs', turfRoutes);

@@ -98,3 +98,47 @@ Content-Type: application/json
 
 ### Delete a turf
 DELETE http://localhost:5000/api/turfs/2
+
+### All turfs
+GET http://localhost:5000/api/turfs
+
+### Book an hour
+POST http://localhost:5000/api/bookings
+Content-Type: application/json
+
+{
+  "turf_id": 1,
+  "date": "2026-12-28",
+  "hour": 18,
+  "note": "We are 10 players"
+}
+
+### My bookings
+GET http://localhost:5000/api/bookings/mine
+
+### Change the note
+PATCH http://localhost:5000/api/bookings/1/note
+Content-Type: application/json
+
+{
+  "note": "We need a ball"
+}
+
+### Cancel a booking
+PATCH http://localhost:5000/api/bookings/1/cancel
+
+### Delete a booking
+DELETE http://localhost:5000/api/bookings/1
+
+
+
+### Bookings on my turfs
+GET http://localhost:5000/api/bookings/owner
+
+### Approve a booking
+PATCH http://localhost:5000/api/bookings/2/status
+Content-Type: application/json
+
+{
+  "status": "approved"
+}

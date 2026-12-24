@@ -94,6 +94,11 @@ router.put('/:id', verifyToken, verifyRole('owner'), async (req, res) => {
 });
 
 router.delete('/:id', verifyToken, verifyRole('owner'), async (req, res) => {
+  const bookings = await db.query('SELECT id FROM bookings WHERE turf_id = $1 LIMIT 1', [req.params.id]);
+  if (bookings.rows.length > 0) {
+    return res.status(400).json({ message: 'This turf has bookings, so it cannot be deleted' });
+  }
+
   const result = await db.query(
     'DELETE FROM turfs WHERE id = $1 AND owner_id = $2',
     [req.params.id, req.user.id]
