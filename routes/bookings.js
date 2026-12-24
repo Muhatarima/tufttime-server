@@ -13,11 +13,14 @@ function cancelUnpaid() {
   );
 }
 
-// TO_CHAR gives the date as simple text, like 2026-12-28
+// TO_CHAR gives the date as simple text, like 2026-12-28.
+// A booking can have many payment tries. A finished one comes before a pending one.
 const bookingList = `
   SELECT bookings.id, bookings.hour, bookings.price, bookings.note, bookings.status,
          TO_CHAR(bookings.date, 'YYYY-MM-DD') AS date,
-         turfs.name AS turf_name, users.name AS player_name
+         turfs.name AS turf_name, users.name AS player_name,
+         (SELECT status FROM payments WHERE booking_id = bookings.id
+          ORDER BY status = 'pending', id DESC LIMIT 1) AS payment_status
   FROM bookings
   JOIN turfs ON turfs.id = bookings.turf_id
   JOIN users ON users.id = bookings.player_id`;
@@ -112,11 +115,12 @@ router.patch('/:id/cancel', verifyToken, verifyRole('player'), async (req, res) 
 
 router.delete('/:id', verifyToken, verifyRole('player'), async (req, res) => {
   const result = await db.query(
-    "DELETE FROM bookings WHERE id = $1 AND player_id = $2 AND status = 'cancelled'",
+    `DELETE FROM bookings WHERE id = $1 AND player_id = $2 AND status = 'cancelled'
+     AND id NOT IN (SELECT booking_id FROM payments WHERE status <> 'pending')`,
     [req.params.id, req.user.id]
   );
   if (result.rowCount === 0) {
-    return res.status(400).json({ message: 'You can only delete your cancelled booking' });
+    return res.status(400).json({ message: 'You can only delete a cancelled booking without a payment' });
   }
   res.json({ message: 'Booking deleted' });
 });
@@ -140,6 +144,13 @@ router.patch('/:id/status', verifyToken, verifyRole('owner'), async (req, res) =
   );
   if (result.rowCount === 0) {
     return res.status(400).json({ message: `Only a ${oldStatus} booking on your turf can be ${status}` });
+  }
+  // The owner declined a paid booking, so the player gets the money back
+  if (status === 'cancelled') {
+    await db.query(
+      "UPDATE payments SET status = 'refund due' WHERE booking_id = $1 AND status = 'paid'",
+      [req.params.id]
+    );
   }
   res.json({ message: 'Booking updated' });
 });

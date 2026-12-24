@@ -142,3 +142,26 @@ Content-Type: application/json
 {
   "status": "approved"
 }
+
+### Start payment
+POST http://localhost:5000/api/payments/start/1
+
+### Fake payment
+POST http://localhost:5000/api/payments/success
+Content-Type: application/x-www-form-urlencoded
+
+val_id=fake
+
+### Decline a paid booking
+PATCH http://localhost:5000/api/bookings/1/status
+Content-Type: application/json
+
+{
+  "status": "cancelled"
+}
+
+### All payments
+GET http://localhost:5000/api/payments
+
+### Dashboard numbers
+GET http://localhost:5000/api/stats
